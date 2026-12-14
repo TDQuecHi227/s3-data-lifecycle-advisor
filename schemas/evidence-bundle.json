@@ -1,0 +1,74 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://s3-data-lifecycle-advisor/schemas/evidence-bundle.json",
+  "title": "EvidenceBundle",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "scan_id",
+    "bucket",
+    "inventory_generated_at",
+    "freshness",
+    "versioning_enabled",
+    "multipart_uploads_pending",
+    "lifecycle_rules",
+    "object_groups"
+  ],
+  "properties": {
+    "scan_id": { "type": "string", "minLength": 1 },
+    "bucket": { "type": "string", "minLength": 1 },
+    "inventory_generated_at": { "type": "string", "minLength": 1 },
+    "freshness": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["status", "age_hours", "max_allowed_hours"],
+      "properties": {
+        "status": { "type": "string", "enum": ["FRESH", "STALE"] },
+        "age_hours": { "type": "number", "minimum": 0 },
+        "max_allowed_hours": { "type": "number", "minimum": 1 }
+      }
+    },
+    "versioning_enabled": { "type": "boolean" },
+    "noncurrent_version_count": { "type": "integer", "minimum": 0 },
+    "noncurrent_total_bytes": { "type": "integer", "minimum": 0 },
+    "multipart_uploads_pending": { "type": "integer", "minimum": 0 },
+    "lifecycle_rules": {
+      "type": "array",
+      "items": { "type": "object" }
+    },
+    "object_groups": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "bucket",
+          "prefix",
+          "object_count",
+          "total_bytes",
+          "min_size",
+          "current_storage_class",
+          "oldest_last_modified",
+          "access_requests",
+          "retrieved_bytes",
+          "has_object_lock",
+          "has_legal_hold"
+        ],
+        "properties": {
+          "bucket": { "type": "string", "minLength": 1 },
+          "prefix": { "type": "string" },
+          "object_count": { "type": "integer", "minimum": 0 },
+          "total_bytes": { "type": "integer", "minimum": 0 },
+          "min_size": { "type": "integer", "minimum": 0 },
+          "current_storage_class": { "type": "string", "minLength": 1 },
+          "oldest_last_modified": { "type": "string", "minLength": 1 },
+          "access_requests": { "type": ["integer", "null"], "minimum": 0 },
+          "retrieved_bytes": { "type": ["integer", "null"], "minimum": 0 },
+          "has_object_lock": { "type": "boolean" },
+          "has_legal_hold": { "type": "boolean" },
+          "expected_retention_days": { "type": ["integer", "null"], "minimum": 0 }
+        }
+      }
+    }
+  }
+}

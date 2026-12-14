@@ -1,3 +1,16 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "s3-data-lifecycle-advisor"
+version = "0.1.0"
+description = "S3 Data Lifecycle Advisor with Amazon Bedrock"
+requires-python = ">=3.10"
+dependencies = [
+    "jsonschema>=4.20.0",
+]
+
 [tool.pytest.ini_options]
 pythonpath = ["src", "infrastructure"]
 testpaths = ["tests"]
