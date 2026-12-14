@@ -19,29 +19,6 @@ class StorageStack(cdk.Stack):
             "removal_policy": RemovalPolicy.RETAIN,
         }
 
-        self.source_bucket = s3.Bucket(
-            self,
-            "SourceBucket",
-            versioned=True,
-            **common_bucket_settings,
-        )
-
-        # Storage Class Analysis is a CloudFormation bucket property. The
-        # conjunction requires both the reports/ prefix and the archive tag.
-        source_cfn_bucket = self.source_bucket.node.default_child
-        assert isinstance(source_cfn_bucket, s3.CfnBucket)
-        source_cfn_bucket.add_property_override(
-            "AnalyticsConfigurations",
-            [
-                {
-                    "Id": "reports-archive-storage-class-analysis",
-                    "Prefix": "reports/",
-                    "TagFilters": [{"Key": "data-class", "Value": "archive"}],
-                    "StorageClassAnalysis": {},
-                }
-            ],
-        )
-
         self.inventory_bucket = s3.Bucket(
             self,
             "InventoryBucket",
@@ -55,13 +32,61 @@ class StorageStack(cdk.Stack):
             **common_bucket_settings,
         )
 
+        self.source_bucket = s3.Bucket(
+            self,
+            "SourceBucket",
+            versioned=True,
+            **common_bucket_settings,
+        )
+
+        source_cfn_bucket = self.source_bucket.node.default_child
+        assert isinstance(source_cfn_bucket, s3.CfnBucket)
+        source_cfn_bucket.add_property_override(
+            "AnalyticsConfigurations",
+            [
+                {
+                    "Id": "reports-standard-analysis",
+                    "Prefix": "reports/",
+                    "StorageClassAnalysis": {
+                        "DataExport": {
+                            "OutputSchemaVersion": "V_1",
+                            "Destination": {
+                                "BucketAccountId": Aws.ACCOUNT_ID,
+                                "BucketArn": self.inventory_bucket.bucket_arn,
+                                "Format": "CSV",
+                                "Prefix": "storage-class-analysis/reports",
+                            },
+                        }
+                    },
+                },
+                {
+                    "Id": "archive-tag-analysis",
+                    "TagFilters": [{"Key": "data-class", "Value": "archive"}],
+                    "StorageClassAnalysis": {
+                        "DataExport": {
+                            "OutputSchemaVersion": "V_1",
+                            "Destination": {
+                                "BucketAccountId": Aws.ACCOUNT_ID,
+                                "BucketArn": self.inventory_bucket.bucket_arn,
+                                "Format": "CSV",
+                                "Prefix": "storage-class-analysis/archive",
+                            },
+                        }
+                    },
+                },
+            ],
+        )
+
         self.inventory_bucket.add_to_resource_policy(
             iam.PolicyStatement(
-                sid="AllowS3InventoryDeliveryFromSourceBucket",
+                sid="AllowS3InventoryAndAnalyticsDeliveryFromSourceBucket",
                 effect=iam.Effect.ALLOW,
                 principals=[iam.ServicePrincipal("s3.amazonaws.com")],
                 actions=["s3:PutObject"],
-                resources=[self.inventory_bucket.arn_for_objects("*")],
+                resources=[
+                    self.inventory_bucket.arn_for_objects("inventory/*"),
+                    self.inventory_bucket.arn_for_objects("storage-class-analysis/*"),
+                ],
                 conditions={
                     "StringEquals": {"aws:SourceAccount": Aws.ACCOUNT_ID},
                     "ArnLike": {"aws:SourceArn": self.source_bucket.bucket_arn},
@@ -85,8 +110,6 @@ class StorageStack(cdk.Stack):
         self.report_bucket = s3.Bucket(
             self,
             "ReportBucket",
-            # The ReportBucket policy is defined with its IAM role in IamStack
-            # so CloudFormation does not manage the same bucket policy twice.
             block_public_access=s3.BlockPublicAccess.BLOCK_ALL,
             encryption=s3.BucketEncryption.S3_MANAGED,
             removal_policy=RemovalPolicy.RETAIN,

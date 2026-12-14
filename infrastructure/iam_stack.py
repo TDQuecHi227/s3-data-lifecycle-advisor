@@ -1,5 +1,3 @@
-"""Least-privilege IAM roles for the S3 Data Lifecycle Advisor."""
-
 import aws_cdk as cdk
 from aws_cdk import CfnOutput, aws_iam as iam, aws_s3 as s3
 from constructs import Construct
@@ -18,11 +16,16 @@ class IamStack(cdk.Stack):
     ) -> None:
         super().__init__(scope, construct_id, **kwargs)
 
+        lambda_basic_execution = iam.ManagedPolicy.from_aws_managed_policy_name(
+            "service-role/AWSLambdaBasicExecutionRole"
+        )
+
         lifecycle_reader_role = iam.Role(
             self,
             "LifecycleReaderRole",
             role_name="S3DataLifecycleAdvisorLifecycleReader",
             assumed_by=iam.ServicePrincipal("lambda.amazonaws.com"),
+            managed_policies=[lambda_basic_execution],
             description="Read source bucket lifecycle and protection configuration only.",
         )
         lifecycle_reader_role.add_to_policy(
@@ -37,21 +40,23 @@ class IamStack(cdk.Stack):
             )
         )
 
-        # Athena queries run with the caller's IAM identity. This same-account
-        # role can be assumed by a specifically delegated Athena/Glue principal.
         inventory_analytics_reader_role = iam.Role(
             self,
             "InventoryAnalyticsReaderRole",
             role_name="S3DataLifecycleAdvisorInventoryAnalyticsReader",
-            assumed_by=iam.AccountPrincipal(self.account),
+            assumed_by=iam.CompositePrincipal(
+                iam.ServicePrincipal("lambda.amazonaws.com"),
+                iam.AccountPrincipal(self.account),
+            ),
+            managed_policies=[lambda_basic_execution],
             description=(
-                "Read inventory and Athena query result objects. Grant "
-                "sts:AssumeRole to the designated Athena/Glue principal."
+                "Run Athena queries over S3 Inventory/SCA data and read/write "
+                "Athena query results without modifying the source bucket."
             ),
         )
         inventory_analytics_reader_role.add_to_policy(
             iam.PolicyStatement(
-                actions=["s3:ListBucket"],
+                actions=["s3:ListBucket", "s3:GetBucketLocation"],
                 resources=[
                     storage.inventory_bucket.bucket_arn,
                     storage.query_results_bucket.bucket_arn,
@@ -67,28 +72,80 @@ class IamStack(cdk.Stack):
                 ],
             )
         )
+        inventory_analytics_reader_role.add_to_policy(
+            iam.PolicyStatement(
+                actions=["s3:PutObject"],
+                resources=[storage.query_results_bucket.arn_for_objects("*")],
+            )
+        )
+        inventory_analytics_reader_role.add_to_policy(
+            iam.PolicyStatement(
+                actions=[
+                    "athena:StartQueryExecution",
+                    "athena:GetQueryExecution",
+                    "athena:GetQueryResults",
+                    "athena:StopQueryExecution",
+                ],
+                resources=[
+                    f"arn:{self.partition}:athena:{self.region}:{self.account}:workgroup/*"
+                ],
+            )
+        )
+        inventory_analytics_reader_role.add_to_policy(
+            iam.PolicyStatement(
+                actions=[
+                    "glue:GetDatabase",
+                    "glue:GetDatabases",
+                    "glue:GetTable",
+                    "glue:GetTables",
+                    "glue:GetPartition",
+                    "glue:GetPartitions",
+                ],
+                resources=[
+                    f"arn:{self.partition}:glue:{self.region}:{self.account}:catalog",
+                    f"arn:{self.partition}:glue:{self.region}:{self.account}:database/s3_lifecycle_advisor",
+                    f"arn:{self.partition}:glue:{self.region}:{self.account}:table/s3_lifecycle_advisor/*",
+                ],
+            )
+        )
 
         model_arn = cdk.CfnParameter(
             self,
             "BedrockModelArn",
             type="String",
             description=(
-                "Exact Amazon Bedrock foundation model or inference profile ARN "
-                "that the Advisor Lambda is allowed to invoke."
+                "Exact Amazon Bedrock foundation model or cross-region inference "
+                "profile ARN that the Advisor Lambda is allowed to invoke."
             ),
             min_length=1,
         )
+        foundation_model_arn = cdk.CfnParameter(
+            self,
+            "BedrockFoundationModelArn",
+            type="String",
+            default="arn:aws:bedrock:*::foundation-model/*",
+            description=(
+                "Underlying Bedrock foundation model ARN pattern required when "
+                "BedrockModelArn is a cross-region inference profile (e.g. global.amazon.ergo-1.0)."
+            ),
+            min_length=1,
+        )
+
         bedrock_advisor_role = iam.Role(
             self,
             "BedrockAdvisorRole",
             role_name="S3DataLifecycleAdvisorBedrockAdvisor",
             assumed_by=iam.ServicePrincipal("lambda.amazonaws.com"),
+            managed_policies=[lambda_basic_execution],
             description="Invoke the selected Bedrock model and write generated reports.",
         )
         bedrock_advisor_role.add_to_policy(
             iam.PolicyStatement(
                 actions=["bedrock:InvokeModel", "bedrock:InvokeModelWithResponseStream"],
-                resources=[model_arn.value_as_string],
+                resources=[
+                    model_arn.value_as_string,
+                    foundation_model_arn.value_as_string,
+                ],
             )
         )
         bedrock_advisor_role.add_to_policy(
@@ -98,8 +155,6 @@ class IamStack(cdk.Stack):
             )
         )
 
-        # Keep the report bucket's write path restricted to the Advisor Lambda
-        # role. The role's identity policy further limits it to reports/*.
         report_bucket_policy = iam.PolicyDocument(
             statements=[
                 iam.PolicyStatement(
