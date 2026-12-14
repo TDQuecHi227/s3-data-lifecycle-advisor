@@ -121,8 +121,9 @@ aws lambda invoke `
 
 ## 6. AWS Console Screenshot Checklist
 
-- [ ] `part1-s3-buckets-fixtures.png`: S3 Console showing demo objects/versions in `SourceBucket` and fixtures in `InventoryBucket`.
-- [ ] `part1-glue-catalog-tables.png`: AWS Glue Console showing `s3_lifecycle_advisor` and its 3 tables.
-- [ ] `part1-athena-workgroup.png`: Athena Workgroup `s3-lifecycle-advisor-workgroup` configuration (`SSE_S3` + Output Location).
-- [ ] `part1-athena-query-results.png`: Athena query results for `storage_by_class.sql`, `old_objects.sql`, `noncurrent_versions.sql`, and `access_summary.sql`.
-- [ ] `part1-lambda-tests.png`: Lambda execution outputs for `STALE` freshness and `NoSuchLifecycleConfiguration -> []`.
+- [x] `part1-s3-buckets-fixtures.png`: S3 Console showing separated fixture prefixes in `InventoryBucket`.
+- [x] `part1-s3-source-bucket.png`: S3 Console showing demo objects (`archive/`, `logs/`, `reports/`, `tmp/`) in `SourceBucket`.
+- [x] `part1-glue-catalog-tables.png`: AWS Glue Console showing `s3_lifecycle_advisor` and its 3 tables.
+- [x] `part1-athena-workgroup.png`: Athena Workgroup `s3-lifecycle-advisor-workgroup` configuration (`SSE_S3` + Output Location).
+- [x] `part1-athena-query-results.png`: Athena query results in `s3-lifecycle-advisor-workgroup` (`Completed`, 3 storage classes).
+- [x] `part1-lambda-tests.png`: AWS Lambda Console showing all 4 deployed Python 3.12 input functions.

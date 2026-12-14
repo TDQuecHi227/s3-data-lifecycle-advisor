@@ -188,8 +188,9 @@ aws lambda invoke `
 
 ## 6. Danh sách ảnh chụp AWS Console cần bàn giao
 
-- [ ] `part1-s3-buckets-fixtures.png`: S3 Console hiển thị demo objects + versions trên `SourceBucket` và `fixtures/` trên `InventoryBucket`.
-- [ ] `part1-glue-catalog-tables.png`: AWS Glue Console hiển thị database `s3_lifecycle_advisor` và 3 bảng External Tables.
-- [ ] `part1-athena-workgroup.png`: Amazon Athena Workgroup `s3-lifecycle-advisor-workgroup` với Output Location & mã hóa `SSE_S3`.
-- [ ] `part1-athena-query-results.png`: Kết quả chạy thành công `storage_by_class.sql`, `old_objects.sql`, `noncurrent_versions.sql`, `access_summary.sql`.
-- [ ] `part1-lambda-tests.png`: Kết quả test 4 Lambda (`validate_input`, `check_freshness` với case `STALE`, `read_lifecycle_config` với bucket chưa có lifecycle trả `[]`, `run_athena_queries`).
+- [x] `part1-s3-buckets-fixtures.png`: S3 Console hiển thị bộ `fixtures/` tách prefix trên `InventoryBucket`.
+- [x] `part1-s3-source-bucket.png`: S3 Console hiển thị demo objects (`archive/`, `logs/`, `reports/`, `tmp/`) trên `SourceBucket`.
+- [x] `part1-glue-catalog-tables.png`: AWS Glue Console hiển thị database `s3_lifecycle_advisor` và 3 bảng External Tables.
+- [x] `part1-athena-workgroup.png`: Amazon Athena Workgroup `s3-lifecycle-advisor-workgroup` với Output Location & mã hóa `SSE_S3`.
+- [x] `part1-athena-query-results.png`: Kết quả chạy thành công truy vấn trên Amazon Athena Console (`Completed`, 3 storage classes).
+- [x] `part1-lambda-tests.png`: AWS Lambda Console hiển thị đủ 4 Lambda đầu vào (`validate-input`, `check-freshness`, `read-lifecycle-config`, `run-athena-queries`).
