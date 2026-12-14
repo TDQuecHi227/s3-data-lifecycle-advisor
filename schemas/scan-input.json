@@ -1,0 +1,62 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://s3-data-lifecycle-advisor.local/schemas/scan-input.json",
+  "title": "S3 Lifecycle Advisor Scan Input",
+  "description": "Validated input contract for triggering an S3 Data Lifecycle Advisor scan.",
+  "type": "object",
+  "required": ["bucket_name"],
+  "additionalProperties": false,
+  "properties": {
+    "scan_id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 128,
+      "description": "Unique identifier for this scan execution. Auto-generated if omitted."
+    },
+    "bucket_name": {
+      "type": "string",
+      "minLength": 3,
+      "maxLength": 63,
+      "pattern": "^[a-z0-9][a-z0-9.-]{1,61}[a-z0-9]$",
+      "description": "Target S3 source bucket to analyze (must be in ALLOWED_BUCKETS)."
+    },
+    "inventory_bucket": {
+      "type": "string",
+      "minLength": 3,
+      "maxLength": 63,
+      "pattern": "^[a-z0-9][a-z0-9.-]{1,61}[a-z0-9]$",
+      "description": "S3 bucket containing S3 Inventory and Storage Class Analysis exports."
+    },
+    "inventory_prefix": {
+      "type": "string",
+      "maxLength": 512,
+      "description": "Prefix inside inventory_bucket where inventory data or manifest is stored."
+    },
+    "inventory_format": {
+      "type": "string",
+      "enum": ["parquet", "csv"],
+      "default": "parquet",
+      "description": "Which Glue inventory table format to query (object_inventory_parquet or object_inventory_csv)."
+    },
+    "inventory_timestamp": {
+      "type": "string",
+      "format": "date-time",
+      "description": "Optional ISO-8601 UTC timestamp override for deterministic freshness testing (e.g. STALE scenario)."
+    },
+    "lifecycle_fixture_key": {
+      "type": "string",
+      "maxLength": 512,
+      "description": "Optional S3 key in inventory_bucket pointing to a lifecycle JSON fixture for demo/testing."
+    },
+    "dry_run": {
+      "type": "boolean",
+      "default": true,
+      "description": "Advisor is always read-only; dry_run remains true."
+    },
+    "requested_by": {
+      "type": "string",
+      "maxLength": 128,
+      "description": "Optional operator or scheduler identifier."
+    }
+  }
+}

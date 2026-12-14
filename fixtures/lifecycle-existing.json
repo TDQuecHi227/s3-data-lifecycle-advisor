@@ -1,0 +1,14 @@
+{
+  "Rules": [
+    {
+      "ID": "abort-multipart",
+      "Status": "Enabled",
+      "Filter": {
+        "Prefix": ""
+      },
+      "AbortIncompleteMultipartUpload": {
+        "DaysAfterInitiation": 7
+      }
+    }
+  ]
+}

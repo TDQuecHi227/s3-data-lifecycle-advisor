@@ -1,0 +1,8 @@
+date,bucket_name,configuration_id,filter_prefix,storage_class,object_age_bucket,storage_bytes,objects_count,retrieved_bytes,retrieval_requests,upload_bytes
+2026-12-13,storagestack-sourcebucketddd2130a-jwlvtkenmno2,reports-standard-analysis,reports/,STANDARD,30-44,2097152,1,0,0,0
+2026-12-13,storagestack-sourcebucketddd2130a-jwlvtkenmno2,reports-standard-analysis,reports/,STANDARD,60-89,10485760,1,524288,1,0
+2026-12-13,storagestack-sourcebucketddd2130a-jwlvtkenmno2,reports-standard-analysis,reports/,STANDARD,90-179,5242880,1,0,0,0
+2026-12-13,storagestack-sourcebucketddd2130a-jwlvtkenmno2,hot-standard-analysis,hot/,STANDARD,0-29,12582912,1,629145600,1850,12582912
+2026-12-13,storagestack-sourcebucketddd2130a-jwlvtkenmno2,hot-standard-analysis,hot/,STANDARD,60-89,20971520,1,1572864000,4200,0
+2026-12-13,storagestack-sourcebucketddd2130a-jwlvtkenmno2,archive-tag-analysis,archive/,STANDARD,90-179,24117248,2,0,0,0
+2026-12-13,storagestack-sourcebucketddd2130a-jwlvtkenmno2,logs-standard-analysis,logs/,STANDARD,30-44,1048576,1,102400,2,0
