@@ -1,0 +1,6 @@
+# AWS CDK output and Python local environment
+cdk.out/
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
