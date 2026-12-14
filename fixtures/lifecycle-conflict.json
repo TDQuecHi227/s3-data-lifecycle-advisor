@@ -1,0 +1,40 @@
+{
+  "Rules": [
+    {
+      "ID": "abort-multipart",
+      "Status": "Enabled",
+      "Filter": {
+        "Prefix": ""
+      },
+      "AbortIncompleteMultipartUpload": {
+        "DaysAfterInitiation": 7
+      }
+    },
+    {
+      "ID": "reports-to-ia-30d",
+      "Status": "Enabled",
+      "Filter": {
+        "Prefix": "reports/"
+      },
+      "Transitions": [
+        {
+          "Days": 30,
+          "StorageClass": "STANDARD_IA"
+        }
+      ]
+    },
+    {
+      "ID": "reports-to-glacier-10d",
+      "Status": "Enabled",
+      "Filter": {
+        "Prefix": "reports/"
+      },
+      "Transitions": [
+        {
+          "Days": 10,
+          "StorageClass": "GLACIER"
+        }
+      ]
+    }
+  ]
+}

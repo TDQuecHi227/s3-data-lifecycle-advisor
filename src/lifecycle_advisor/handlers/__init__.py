@@ -1,1 +1,1 @@
-"""AWS Lambda handlers owned by Member 3 (normalize_evidence, evaluate_rules)."""
+"""AWS Lambda handlers for S3 Data Lifecycle Advisor."""
