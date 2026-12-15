@@ -24,6 +24,7 @@ _ALLOWED_KEYS = frozenset(
         "inventory_format",
         "inventory_timestamp",
         "lifecycle_fixture_key",
+        "target_prefix",
         "dry_run",
         "requested_by",
     }
@@ -126,6 +127,14 @@ def validate_scan_input(
                 "Field 'lifecycle_fixture_key' must be a non-empty string (<= 512 chars)."
             )
         normalized["lifecycle_fixture_key"] = fixture_key
+
+    if "target_prefix" in event:
+        target_prefix = event["target_prefix"]
+        if not isinstance(target_prefix, str) or len(target_prefix) > 256:
+            raise InputValidationError(
+                "Field 'target_prefix' must be a string (<= 256 chars)."
+            )
+        normalized["target_prefix"] = target_prefix
 
     if "requested_by" in event:
         requested_by = event["requested_by"]
