@@ -1,6 +1,14 @@
 """Domain enumerations for S3 Data Lifecycle Advisor."""
 
-from enum import StrEnum
+from enum import Enum
+
+try:
+    from enum import StrEnum
+except ImportError:  # Python 3.10 compatibility (pyproject.toml requires >=3.10)
+
+    class StrEnum(str, Enum):
+        def __str__(self) -> str:
+            return str(self.value)
 
 
 class RecommendationType(StrEnum):
