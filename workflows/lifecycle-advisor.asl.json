@@ -1,0 +1,394 @@
+{
+  "Comment": "S3 Data Lifecycle Advisor end-to-end human-in-the-loop workflow (Athena + Deterministic Rule Engine + Amazon Bedrock + Policy Gate + S3 Report + SNS)",
+  "StartAt": "ValidateInput",
+  "States": {
+    "ValidateInput": {
+      "Type": "Task",
+      "Resource": "${ValidateInputLambdaArn}",
+      "TimeoutSeconds": 30,
+      "Retry": [
+        {
+          "ErrorEquals": [
+            "Lambda.ServiceException",
+            "Lambda.AWSLambdaException",
+            "Lambda.SdkClientException",
+            "Lambda.TooManyRequestsException"
+          ],
+          "IntervalSeconds": 2,
+          "MaxAttempts": 3,
+          "BackoffRate": 2.0
+        }
+      ],
+      "Catch": [
+        {
+          "ErrorEquals": ["States.ALL"],
+          "ResultPath": "$.error",
+          "Next": "InputRejected"
+        }
+      ],
+      "Next": "CheckFreshness"
+    },
+    "CheckFreshness": {
+      "Type": "Task",
+      "Resource": "${CheckFreshnessLambdaArn}",
+      "TimeoutSeconds": 30,
+      "Retry": [
+        {
+          "ErrorEquals": [
+            "Lambda.ServiceException",
+            "Lambda.AWSLambdaException",
+            "Lambda.SdkClientException",
+            "Lambda.TooManyRequestsException"
+          ],
+          "IntervalSeconds": 2,
+          "MaxAttempts": 3,
+          "BackoffRate": 2.0
+        }
+      ],
+      "Catch": [
+        {
+          "ErrorEquals": ["States.ALL"],
+          "ResultPath": "$.error",
+          "Next": "InputRejected"
+        }
+      ],
+      "Next": "FreshnessChoice"
+    },
+    "FreshnessChoice": {
+      "Type": "Choice",
+      "Choices": [
+        {
+          "Variable": "$.freshness.status",
+          "StringEquals": "FRESH",
+          "Next": "RunAthenaQueries"
+        }
+      ],
+      "Default": "ReportStale"
+    },
+    "ReportStale": {
+      "Type": "Task",
+      "Resource": "${GenerateReportLambdaArn}",
+      "TimeoutSeconds": 30,
+      "Retry": [
+        {
+          "ErrorEquals": [
+            "Lambda.ServiceException",
+            "Lambda.AWSLambdaException",
+            "Lambda.SdkClientException",
+            "Lambda.TooManyRequestsException"
+          ],
+          "IntervalSeconds": 2,
+          "MaxAttempts": 3,
+          "BackoffRate": 2.0
+        }
+      ],
+      "Next": "NotifyStale"
+    },
+    "NotifyStale": {
+      "Type": "Task",
+      "Resource": "arn:aws:states:::sns:publish",
+      "Parameters": {
+        "TopicArn": "${AdvisorSnsTopicArn}",
+        "Subject.$": "$.sns_subject",
+        "Message.$": "$.sns_message"
+      },
+      "ResultPath": "$.sns_delivery",
+      "Retry": [
+        {
+          "ErrorEquals": [
+            "SNS.InternalErrorException",
+            "SNS.ThrottledException",
+            "States.Timeout"
+          ],
+          "IntervalSeconds": 2,
+          "MaxAttempts": 2,
+          "BackoffRate": 2.0
+        }
+      ],
+      "End": true
+    },
+    "RunAthenaQueries": {
+      "Type": "Task",
+      "Resource": "${RunAthenaQueriesLambdaArn}",
+      "TimeoutSeconds": 120,
+      "Retry": [
+        {
+          "ErrorEquals": [
+            "AthenaQueryTimeoutError",
+            "Athena.ThrottlingException",
+            "Athena.TooManyRequestsException",
+            "Lambda.ServiceException",
+            "Lambda.AWSLambdaException",
+            "Lambda.TooManyRequestsException",
+            "States.Timeout"
+          ],
+          "IntervalSeconds": 5,
+          "MaxAttempts": 2,
+          "BackoffRate": 2.0
+        }
+      ],
+      "Catch": [
+        {
+          "ErrorEquals": ["States.ALL"],
+          "ResultPath": "$.error",
+          "Next": "QueryFailed"
+        }
+      ],
+      "Next": "ReadLifecycleConfig"
+    },
+    "ReadLifecycleConfig": {
+      "Type": "Task",
+      "Resource": "${ReadLifecycleConfigLambdaArn}",
+      "TimeoutSeconds": 30,
+      "Retry": [
+        {
+          "ErrorEquals": [
+            "Lambda.ServiceException",
+            "Lambda.AWSLambdaException",
+            "Lambda.SdkClientException",
+            "Lambda.TooManyRequestsException"
+          ],
+          "IntervalSeconds": 2,
+          "MaxAttempts": 3,
+          "BackoffRate": 2.0
+        }
+      ],
+      "Catch": [
+        {
+          "ErrorEquals": ["States.ALL"],
+          "ResultPath": "$.error",
+          "Next": "QueryFailed"
+        }
+      ],
+      "Next": "NormalizeEvidence"
+    },
+    "NormalizeEvidence": {
+      "Type": "Task",
+      "Resource": "${NormalizeEvidenceLambdaArn}",
+      "ResultPath": "$.evidence_bundle",
+      "TimeoutSeconds": 30,
+      "Retry": [
+        {
+          "ErrorEquals": [
+            "Lambda.ServiceException",
+            "Lambda.AWSLambdaException",
+            "Lambda.SdkClientException",
+            "Lambda.TooManyRequestsException"
+          ],
+          "IntervalSeconds": 2,
+          "MaxAttempts": 3,
+          "BackoffRate": 2.0
+        }
+      ],
+      "Catch": [
+        {
+          "ErrorEquals": ["States.ALL"],
+          "ResultPath": "$.error",
+          "Next": "QueryFailed"
+        }
+      ],
+      "Next": "EvaluateRules"
+    },
+    "EvaluateRules": {
+      "Type": "Task",
+      "Resource": "${EvaluateRulesLambdaArn}",
+      "ResultPath": "$.rule_evaluation",
+      "TimeoutSeconds": 30,
+      "Retry": [
+        {
+          "ErrorEquals": [
+            "Lambda.ServiceException",
+            "Lambda.AWSLambdaException",
+            "Lambda.SdkClientException",
+            "Lambda.TooManyRequestsException"
+          ],
+          "IntervalSeconds": 2,
+          "MaxAttempts": 3,
+          "BackoffRate": 2.0
+        }
+      ],
+      "Catch": [
+        {
+          "ErrorEquals": ["States.ALL"],
+          "ResultPath": "$.error",
+          "Next": "AdvisorFailed"
+        }
+      ],
+      "Next": "CallBedrockAdvisor"
+    },
+    "CallBedrockAdvisor": {
+      "Type": "Task",
+      "Resource": "${BedrockAdvisorLambdaArn}",
+      "TimeoutSeconds": 90,
+      "Retry": [
+        {
+          "ErrorEquals": [
+            "BedrockThrottlingError",
+            "Bedrock.ThrottlingException",
+            "Lambda.ServiceException",
+            "Lambda.AWSLambdaException",
+            "Lambda.TooManyRequestsException",
+            "States.Timeout"
+          ],
+          "IntervalSeconds": 5,
+          "MaxAttempts": 2,
+          "BackoffRate": 2.0
+        }
+      ],
+      "Catch": [
+        {
+          "ErrorEquals": ["States.ALL"],
+          "ResultPath": "$.error",
+          "Next": "AdvisorFailed"
+        }
+      ],
+      "Next": "ValidateAdvisorOutput"
+    },
+    "ValidateAdvisorOutput": {
+      "Type": "Task",
+      "Resource": "${ValidateAdvisorOutputLambdaArn}",
+      "TimeoutSeconds": 30,
+      "Retry": [
+        {
+          "ErrorEquals": [
+            "Lambda.ServiceException",
+            "Lambda.AWSLambdaException",
+            "Lambda.SdkClientException",
+            "Lambda.TooManyRequestsException"
+          ],
+          "IntervalSeconds": 2,
+          "MaxAttempts": 2,
+          "BackoffRate": 2.0
+        }
+      ],
+      "Catch": [
+        {
+          "ErrorEquals": ["States.ALL"],
+          "ResultPath": "$.error",
+          "Next": "AdvisorFailed"
+        }
+      ],
+      "Next": "PolicyGate"
+    },
+    "PolicyGate": {
+      "Type": "Choice",
+      "Choices": [
+        {
+          "Variable": "$.decision",
+          "StringEquals": "RECOMMEND",
+          "Next": "GenerateReport"
+        },
+        {
+          "Variable": "$.decision",
+          "StringEquals": "ESCALATE",
+          "Next": "GenerateEscalationReport"
+        },
+        {
+          "Variable": "$.decision",
+          "StringEquals": "NEEDS_REVIEW",
+          "Next": "GenerateEscalationReport"
+        }
+      ],
+      "Default": "GenerateReport"
+    },
+    "GenerateReport": {
+      "Type": "Task",
+      "Resource": "${GenerateReportLambdaArn}",
+      "TimeoutSeconds": 30,
+      "Retry": [
+        {
+          "ErrorEquals": [
+            "Lambda.ServiceException",
+            "Lambda.AWSLambdaException",
+            "Lambda.SdkClientException",
+            "Lambda.TooManyRequestsException"
+          ],
+          "IntervalSeconds": 2,
+          "MaxAttempts": 3,
+          "BackoffRate": 2.0
+        }
+      ],
+      "Next": "NotifyReport"
+    },
+    "NotifyReport": {
+      "Type": "Task",
+      "Resource": "arn:aws:states:::sns:publish",
+      "Parameters": {
+        "TopicArn": "${AdvisorSnsTopicArn}",
+        "Subject.$": "$.sns_subject",
+        "Message.$": "$.sns_message"
+      },
+      "ResultPath": "$.sns_delivery",
+      "Retry": [
+        {
+          "ErrorEquals": [
+            "SNS.InternalErrorException",
+            "SNS.ThrottledException",
+            "States.Timeout"
+          ],
+          "IntervalSeconds": 2,
+          "MaxAttempts": 2,
+          "BackoffRate": 2.0
+        }
+      ],
+      "End": true
+    },
+    "GenerateEscalationReport": {
+      "Type": "Task",
+      "Resource": "${GenerateReportLambdaArn}",
+      "TimeoutSeconds": 30,
+      "Retry": [
+        {
+          "ErrorEquals": [
+            "Lambda.ServiceException",
+            "Lambda.AWSLambdaException",
+            "Lambda.SdkClientException",
+            "Lambda.TooManyRequestsException"
+          ],
+          "IntervalSeconds": 2,
+          "MaxAttempts": 3,
+          "BackoffRate": 2.0
+        }
+      ],
+      "Next": "NotifyReview"
+    },
+    "NotifyReview": {
+      "Type": "Task",
+      "Resource": "arn:aws:states:::sns:publish",
+      "Parameters": {
+        "TopicArn": "${AdvisorSnsTopicArn}",
+        "Subject.$": "$.sns_subject",
+        "Message.$": "$.sns_message"
+      },
+      "ResultPath": "$.sns_delivery",
+      "Retry": [
+        {
+          "ErrorEquals": [
+            "SNS.InternalErrorException",
+            "SNS.ThrottledException",
+            "States.Timeout"
+          ],
+          "IntervalSeconds": 2,
+          "MaxAttempts": 2,
+          "BackoffRate": 2.0
+        }
+      ],
+      "End": true
+    },
+    "InputRejected": {
+      "Type": "Fail",
+      "Error": "InputRejected",
+      "Cause": "Invalid scan input or non-allowlisted bucket"
+    },
+    "QueryFailed": {
+      "Type": "Fail",
+      "Error": "QueryFailed",
+      "Cause": "Athena analytics query or S3 lifecycle/normalization step failed"
+    },
+    "AdvisorFailed": {
+      "Type": "Fail",
+      "Error": "AdvisorFailed",
+      "Cause": "Amazon Bedrock advisor invocation failed"
+    }
+  }
+}

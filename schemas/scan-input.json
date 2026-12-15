@@ -48,6 +48,11 @@
       "maxLength": 512,
       "description": "Optional S3 key in inventory_bucket pointing to a lifecycle JSON fixture for demo/testing."
     },
+    "target_prefix": {
+      "type": "string",
+      "maxLength": 256,
+      "description": "Optional prefix scope filter (e.g. 'reports/', 'small/', 'archive/') for targeted prefix evaluation."
+    },
     "dry_run": {
       "type": "boolean",
       "default": true,
