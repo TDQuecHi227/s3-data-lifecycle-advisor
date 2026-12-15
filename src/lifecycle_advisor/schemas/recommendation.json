@@ -1,0 +1,171 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://s3-data-lifecycle-advisor.local/schemas/recommendation.json",
+  "title": "LifecycleAdvisorRecommendationReport",
+  "description": "Final persisted S3 Data Lifecycle Advisor report written to ReportBucket/reports/<scan_id>/recommendation.json.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "report_id",
+    "scan_id",
+    "generated_at",
+    "decision",
+    "rule_engine_decision",
+    "validation_status",
+    "requires_human_approval",
+    "source",
+    "summary",
+    "advisor",
+    "recommendations",
+    "lifecycle_merge"
+  ],
+  "properties": {
+    "report_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "scan_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "generated_at": {
+      "type": "string",
+      "minLength": 1
+    },
+    "decision": {
+      "type": "string",
+      "enum": ["RECOMMEND", "REJECT", "ESCALATE", "NEEDS_REVIEW", "STALE"]
+    },
+    "rule_engine_decision": {
+      "type": "string",
+      "enum": ["RECOMMEND", "REJECT", "ESCALATE", "STALE"]
+    },
+    "validation_status": {
+      "type": "string",
+      "enum": ["VALID", "NEEDS_REVIEW", "SKIPPED_STALE"]
+    },
+    "requires_human_approval": {
+      "type": "boolean"
+    },
+    "markdown_report_key": {
+      "type": ["string", "null"]
+    },
+    "source": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "bucket",
+        "inventory_generated_at",
+        "inventory_age_hours",
+        "freshness_status",
+        "access_evidence"
+      ],
+      "properties": {
+        "bucket": { "type": "string", "minLength": 1 },
+        "inventory_generated_at": { "type": ["string", "null"] },
+        "inventory_age_hours": { "type": ["number", "null"] },
+        "freshness_status": { "type": "string", "enum": ["FRESH", "STALE"] },
+        "access_evidence": { "type": "string", "minLength": 1 },
+        "lifecycle_source": { "type": ["string", "null"] }
+      }
+    },
+    "summary": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "object_count",
+        "total_bytes",
+        "candidate_groups",
+        "recommendation_count",
+        "conflict_count"
+      ],
+      "properties": {
+        "object_count": { "type": "integer", "minimum": 0 },
+        "total_bytes": { "type": "integer", "minimum": 0 },
+        "candidate_groups": { "type": "integer", "minimum": 0 },
+        "recommendation_count": { "type": "integer", "minimum": 0 },
+        "conflict_count": { "type": "integer", "minimum": 0 }
+      }
+    },
+    "advisor": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["model_id", "status", "output", "validation_error"],
+      "properties": {
+        "model_id": { "type": "string", "minLength": 1 },
+        "status": {
+          "type": "string",
+          "enum": ["VALID", "NEEDS_REVIEW", "SKIPPED"]
+        },
+        "output": {
+          "type": ["object", "null"]
+        },
+        "validation_error": {
+          "type": ["string", "null"]
+        }
+      }
+    },
+    "recommendations": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "type",
+          "prefix",
+          "current_storage_class",
+          "proposed_storage_class",
+          "age_days",
+          "access_requests",
+          "minimum_object_size_bytes",
+          "confidence",
+          "risk",
+          "requires_approval",
+          "reason",
+          "evidence_refs",
+          "caveats"
+        ],
+        "properties": {
+          "id": { "type": "string", "minLength": 1 },
+          "type": { "type": "string", "minLength": 1 },
+          "prefix": { "type": "string" },
+          "current_storage_class": { "type": ["string", "null"] },
+          "proposed_storage_class": { "type": ["string", "null"] },
+          "age_days": { "type": ["integer", "null"], "minimum": 0 },
+          "access_requests": { "type": ["integer", "null"], "minimum": 0 },
+          "minimum_object_size_bytes": { "type": "integer", "minimum": 0 },
+          "confidence": { "type": "string", "enum": ["HIGH", "MEDIUM", "LOW"] },
+          "risk": { "type": "string", "enum": ["LOW", "MEDIUM", "HIGH"] },
+          "requires_approval": { "type": "boolean" },
+          "reason": { "type": "string", "minLength": 1 },
+          "evidence_refs": {
+            "type": "array",
+            "items": { "type": "string", "minLength": 1 }
+          },
+          "caveats": {
+            "type": "array",
+            "items": { "type": "string", "minLength": 1 }
+          },
+          "proposed_rule": {
+            "type": ["object", "null"]
+          }
+        }
+      }
+    },
+    "lifecycle_merge": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["existing_config", "proposed_config", "conflicts", "diff"],
+      "properties": {
+        "existing_config": { "type": "object" },
+        "proposed_config": { "type": "object" },
+        "conflicts": {
+          "type": "array",
+          "items": { "type": "object" }
+        },
+        "diff": { "type": "string" }
+      }
+    }
+  }
+}

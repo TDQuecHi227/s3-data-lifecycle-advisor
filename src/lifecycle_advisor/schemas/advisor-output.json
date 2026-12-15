@@ -1,0 +1,77 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://s3-data-lifecycle-advisor.local/schemas/advisor-output.json",
+  "title": "BedrockAdvisorOutput",
+  "description": "Strict structured output contract returned by Amazon Bedrock (global.amazon.ergo-1.0) for S3 lifecycle recommendations.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "decision",
+    "explanation",
+    "risks",
+    "missing_evidence",
+    "recommended_storage_class",
+    "confidence",
+    "evidence_refs"
+  ],
+  "properties": {
+    "decision": {
+      "type": "string",
+      "enum": ["RECOMMEND", "REJECT", "ESCALATE"],
+      "description": "Advisor recommendation verdict grounded strictly in deterministic evidence."
+    },
+    "explanation": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 4096,
+      "description": "Human-readable technical reasoning citing age, size, access, lock, and lifecycle evidence."
+    },
+    "risks": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 512
+      },
+      "description": "Operational, financial, retrieval latency, minimum storage duration, or compliance risks."
+    },
+    "missing_evidence": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 512
+      },
+      "description": "Missing evidence items (e.g., Storage Class Analysis access metrics, owner retention SLA)."
+    },
+    "recommended_storage_class": {
+      "type": ["string", "null"],
+      "enum": [
+        "STANDARD",
+        "STANDARD_IA",
+        "ONEZONE_IA",
+        "INTELLIGENT_TIERING",
+        "GLACIER_IR",
+        "GLACIER",
+        "DEEP_ARCHIVE",
+        null
+      ],
+      "description": "Target S3 storage class when decision is RECOMMEND, or null when REJECT/ESCALATE/governance-only."
+    },
+    "confidence": {
+      "type": "string",
+      "enum": ["HIGH", "MEDIUM", "LOW"],
+      "description": "Confidence level based on completeness and freshness of inventory and access evidence."
+    },
+    "evidence_refs": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 256
+      },
+      "description": "References to deterministic evidence sources used in the analysis."
+    }
+  }
+}
