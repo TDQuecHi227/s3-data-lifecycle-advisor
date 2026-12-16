@@ -8,10 +8,6 @@ pre: " <b> 5.4. </b> "
 
 In this section, you will package, deploy, and verify the **deterministic Rule Engine and Lifecycle Policy Gate**—two AWS Lambda functions (`normalize-evidence` and `evaluate-rules`) that validate upstream metadata from Amazon Athena, enforce S3 storage-class safety boundaries, and safely merge proposed Lifecycle rules without overwriting existing ones.
 
-{{% notice warning %}}
-This component is strictly **read-only** on the source S3 bucket. It never calls `s3:DeleteObject` or `s3:PutBucketLifecycleConfiguration` automatically—all risky transitions or retention changes require human approval.
-{{% /notice %}}
-
 #### Architecture Overview
 
 ```text

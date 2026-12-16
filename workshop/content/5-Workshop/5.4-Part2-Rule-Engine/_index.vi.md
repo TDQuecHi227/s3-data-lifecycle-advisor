@@ -8,10 +8,6 @@ pre: " <b> 5.4. </b> "
 
 Trong phần này, bạn sẽ đóng gói, triển khai và kiểm thử **Deterministic Rule Engine & Lifecycle Policy Gate** — gồm hai hàm AWS Lambda (`normalize-evidence` và `evaluate-rules`) dùng để chuẩn hóa dữ liệu từ Amazon Athena, áp dụng các quy tắc an toàn khi chuyển Storage Class và hợp nhất Lifecycle Rule mới mà không ghi đè cấu hình hiện có.
 
-{{% notice warning %}}
-Thành phần này chỉ hoạt động ở chế độ **chỉ đọc (read-only)** đối với source bucket. Hệ thống không bao giờ tự gọi `s3:DeleteObject` hay `s3:PutBucketLifecycleConfiguration` — mọi thay đổi có rủi ro đều phải chờ con người phê duyệt.
-{{% /notice %}}
-
 #### Tổng quan kiến trúc
 
 ```text
