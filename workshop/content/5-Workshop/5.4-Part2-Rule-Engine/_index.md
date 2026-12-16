@@ -1,7 +1,7 @@
 ---
-title: "Rule Engine & Lifecycle Policy Gate"
+title: "Part 2 - Rule Engine & Lifecycle Policy Gate"
 date: 2026-12-15
-weight: 2
+weight: 4
 chapter: false
 pre: " <b> 5.4. </b> "
 ---

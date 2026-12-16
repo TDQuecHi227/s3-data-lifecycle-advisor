@@ -17,11 +17,11 @@ A read-only, human-in-the-loop advisor that analyzes Amazon S3 inventory, access
 
 | Member | Role |
 |---|---|
-| Nguyen Dinh Huy | Team Lead / Cloud Architect, IaC & Proposal |
-| Tran Dao Quoc Huy | Data & Analytics Engineer |
-| Nguyen Vu Quan | Backend / Rule Engine |
-| Duong Minh Tam | AI & Workflow Engineer |
-| Le Vinh Thuy | FinOps, QA & Workshop Integrator |
+| Trần Đào Quốc Huy | Data & Analytics Engineer |
+| Nguyễn Vũ Quân | Backend / Rule Engine |
+| Lê Vĩnh Thụy | FinOps, QA & Workshop Integrator |
+| Nguyễn Đình Huy | Team Lead / Cloud Architect, IaC & Proposal |
+| Dương Minh Tâm | AI & Workflow Engineer |
 
 ### Where to start
 
