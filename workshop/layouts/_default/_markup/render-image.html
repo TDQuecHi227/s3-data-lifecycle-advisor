@@ -1,0 +1,7 @@
+{{- /* Prefix root-relative images with the site's base path so they also work under /<repo>/ on GitHub Pages. */ -}}
+{{- $src := .Destination -}}
+{{- if and (hasPrefix $src "/") (not (hasPrefix $src "//")) -}}
+  {{- $base := strings.TrimSuffix "/" (urls.Parse site.BaseURL).Path -}}
+  {{- $src = printf "%s%s" $base $src -}}
+{{- end -}}
+<img src="{{ $src | safeURL }}" alt="{{ .Text }}"{{ with .Title }} title="{{ . }}"{{ end }} style="max-width:100%;height:auto">
