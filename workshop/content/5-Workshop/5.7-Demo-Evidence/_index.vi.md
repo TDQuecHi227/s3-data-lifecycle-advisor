@@ -1,16 +1,10 @@
 ---
-title: "Demo & Ảnh AWS Console"
+title: "Ảnh AWS Console & Demo"
 date: 2026-12-16
 weight: 7
 chapter: false
 pre: " <b> 5.7. </b> "
 ---
-
-#### Video demo
-
-{{< youtube 9Z3VbvDi7l0 >}}
-
-Nếu trình phát không tải được, xem trên YouTube: <https://youtu.be/9Z3VbvDi7l0>.
 
 #### Chạy cả sáu kịch bản
 
@@ -56,3 +50,9 @@ Dashboard CloudWatch `S3DataLifecycleAdvisor` sau lần chạy demo (5 scan bắ
 #### Chứng minh không có gì bị xóa
 
 Sau khi chạy, script kiểm tra source bucket vẫn còn đúng các object cũ và vẫn chưa có lifecycle configuration. Advisor chỉ ghi vào `ReportBucket/reports/`.
+
+#### Video demo
+
+{{< youtube 9Z3VbvDi7l0 >}}
+
+Nếu trình phát không tải được, xem trên YouTube: <https://youtu.be/9Z3VbvDi7l0>.

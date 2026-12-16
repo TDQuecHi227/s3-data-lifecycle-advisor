@@ -20,6 +20,6 @@ Trợ lý **chỉ đọc, có con người phê duyệt** (human-in-the-loop): p
 4. [Phần 2 - Rule Engine & Lifecycle Policy Gate](5.4-part2-rule-engine/)
 5. [Phần 3 - Bedrock, Step Functions & SNS](5.5-part3-bedrock-stepfunctions/)
 6. [Kiểm thử & Xác thực](5.6-testing-validation/)
-7. [Demo & Ảnh AWS Console](5.7-demo-evidence/)
+7. [Ảnh AWS Console & Demo](5.7-demo-evidence/)
 8. [Ước tính & Tối ưu chi phí](5.8-cost/)
 9. [Dọn dẹp tài nguyên](5.9-cleanup/)
