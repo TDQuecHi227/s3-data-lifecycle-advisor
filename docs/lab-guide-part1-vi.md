@@ -24,8 +24,8 @@ Hạ tầng `StorageStack` và `IamStack` đã được triển khai tại regio
 | `SourceBucketName` | `storagestack-sourcebucketddd2130a-jwlvtkenmno2` |
 | `InventoryBucketName` | `storagestack-inventorybucketa869b8cb-avjp9csg1wtb` |
 | `QueryResultsBucketName` | `storagestack-queryresultsbucketa33a3e24-erkccdblo22b` |
-| `InventoryAnalyticsReaderRoleArn` | `arn:aws:iam::800380166436:role/S3DataLifecycleAdvisorInventoryAnalyticsReader` |
-| `LifecycleReaderRoleArn` | `arn:aws:iam::800380166436:role/S3DataLifecycleAdvisorLifecycleReader` |
+| `InventoryAnalyticsReaderRoleArn` | `arn:aws:iam::<ACCOUNT_ID>:role/S3DataLifecycleAdvisorInventoryAnalyticsReader` |
+| `LifecycleReaderRoleArn` | `arn:aws:iam::<ACCOUNT_ID>:role/S3DataLifecycleAdvisorLifecycleReader` |
 
 ---
 

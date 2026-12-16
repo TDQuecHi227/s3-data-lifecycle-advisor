@@ -27,8 +27,8 @@
 | `InventoryBucketName` | `storagestack-inventorybucketa869b8cb-avjp9csg1wtb` |
 | `QueryResultsBucketName` | `storagestack-queryresultsbucketa33a3e24-erkccdblo22b` |
 | `ReportBucketName` | `storagestack-reportbucket577f0fcd-lqpkwhavoozh` |
-| `LifecycleReaderRoleArn` | `arn:aws:iam::800380166436:role/S3DataLifecycleAdvisorLifecycleReader` |
-| `BedrockAdvisorRoleArn` | `arn:aws:iam::800380166436:role/S3DataLifecycleAdvisorBedrockAdvisor` |
+| `LifecycleReaderRoleArn` | `arn:aws:iam::<ACCOUNT_ID>:role/S3DataLifecycleAdvisorLifecycleReader` |
+| `BedrockAdvisorRoleArn` | `arn:aws:iam::<ACCOUNT_ID>:role/S3DataLifecycleAdvisorBedrockAdvisor` |
 
 > **Important `ReportBucketPolicy` Architecture Note:**  
 > `IamStack` enforces `DenyReportWritesFromOtherPrincipals` on `ReportBucket`, allowing `s3:PutObject` under `reports/*` **exclusively** for `BedrockAdvisorRole` (`S3DataLifecycleAdvisorBedrockAdvisor`). Consequently, `WorkflowStack` attaches `BedrockAdvisorRole` (`mutable=False`) to **both** `s3-lifecycle-advisor-bedrock-advisor` and `s3-lifecycle-advisor-generate-report`.
