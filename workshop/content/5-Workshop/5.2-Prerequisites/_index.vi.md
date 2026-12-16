@@ -35,6 +35,3 @@ python -m pip install -r requirements-dev.txt -r infrastructure/requirements.txt
 python -m pytest -q
 ```
 
-{{% notice warning %}}
-Hãy thay mọi account ID, hậu tố bucket và key bằng giá trị của bạn. Không commit access key hay file CSV credentials.
-{{% /notice %}}

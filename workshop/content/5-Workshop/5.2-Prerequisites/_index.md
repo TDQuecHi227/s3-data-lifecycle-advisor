@@ -35,6 +35,3 @@ python -m pip install -r requirements-dev.txt -r infrastructure/requirements.txt
 python -m pytest -q
 ```
 
-{{% notice warning %}}
-Replace every account ID, bucket suffix and key in your own run. Never commit access keys or credential CSV files.
-{{% /notice %}}
