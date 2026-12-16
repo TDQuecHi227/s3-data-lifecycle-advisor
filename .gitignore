@@ -8,3 +8,7 @@ TV5_accessKeys.csv
 *accessKeys*.csv
 test-results.xml
 *credentials*.csv
+
+# Internal task sheets and source proposals (kept locally, not part of the repo)
+task_tv*.md
+proposal_*.md
