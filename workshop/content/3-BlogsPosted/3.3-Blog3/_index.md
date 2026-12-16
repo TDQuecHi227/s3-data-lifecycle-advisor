@@ -8,7 +8,8 @@ pre: " <b> 3.3. </b> "
 
 # AWS SERVERLESS ARCHITECTURE: BUILDING A WEB APPLICATION WITH AWS LAMBDA, API GATEWAY, AND DYNAMODB
 
-> **Original Post:** [AWS Study Group – Facebook](https://www.facebook.com/groups/awsstudygroupfcj/permalink/2370336720397953/)
+> **Original Post:** [AWS Study Group – Facebook](https://www.facebook.com/groups/awsstudygroupfcj/permalink/2370336720397953/)  
+> **Author:** Nguyễn Đình Huy
 
 ### Introduction
 

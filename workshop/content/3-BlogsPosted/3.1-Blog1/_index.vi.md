@@ -8,7 +8,8 @@ pre: " <b> 3.1. </b> "
 
 # AMAZON RDS MULTI-AZ VS. READ REPLICAS: PHÂN BIỆT CƠ CHẾ DỰ PHÒNG LỖI VÀ MỞ RỘNG ĐỌC ĐỂ TRÁNH CHỌN SAI KIẾN TRÚC
 
-> **Bài viết gốc:** [AWS Study Group – Facebook](https://www.facebook.com/groups/awsstudygroupfcj/posts/2349923415772617/)
+> **Bài viết gốc:** [AWS Study Group – Facebook](https://www.facebook.com/groups/awsstudygroupfcj/posts/2349923415772617/)  
+> **Tác giả:** Lê Vĩnh Thụy
 
 Khi triển khai cơ sở dữ liệu quan hệ với Amazon RDS (MySQL, PostgreSQL hoặc MariaDB), có hai khái niệm rất dễ bị nhầm lẫn vì đều tạo thêm bản sao dữ liệu: **Multi-AZ Deployment** và **Read Replicas**. Không ít trường hợp bật Multi-AZ với kỳ vọng giảm tải truy vấn `SELECT` cho máy chủ chính, hoặc chỉ dựng Read Replica để thay thế phương án dự phòng sự cố.
 

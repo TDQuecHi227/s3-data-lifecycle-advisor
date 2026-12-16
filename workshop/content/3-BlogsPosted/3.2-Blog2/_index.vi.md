@@ -8,7 +8,8 @@ pre: " <b> 3.2. </b> "
 
 # CHIA SẺ KINH NGHIỆM XỬ LÝ TẠO ẢNH THUMBNAIL TỰ ĐỘNG KHI UPLOAD LÊN S3 BẰNG S3 EVENT NOTIFICATIONS VÀ AWS LAMBDA
 
-> **Bài viết gốc:** [AWS Study Group – Facebook](https://www.facebook.com/groups/awsstudygroupfcj/posts/2355881018510190/)
+> **Bài viết gốc:** [AWS Study Group – Facebook](https://www.facebook.com/groups/awsstudygroupfcj/posts/2355881018510190/)  
+> **Tác giả:** Nguyễn Vũ Quân
 
 Khi làm các ứng dụng web có tính năng cho người dùng đăng bài hoặc cập nhật ảnh đại diện, một bài toán rất hay gặp là ảnh gốc người dùng tải lên thường có dung lượng khá lớn (vài MB). Nếu trang danh sách hiển thị hàng chục bài viết cùng lúc mà tải toàn bộ ảnh gốc về thì trang sẽ rất chậm và tốn băng thông.
 

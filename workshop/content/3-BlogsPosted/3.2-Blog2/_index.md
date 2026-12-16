@@ -8,7 +8,8 @@ pre: " <b> 3.2. </b> "
 
 # AUTOMATIC THUMBNAIL GENERATION ON S3 UPLOAD USING S3 EVENT NOTIFICATIONS AND AWS LAMBDA
 
-> **Original Post:** [AWS Study Group – Facebook](https://www.facebook.com/groups/awsstudygroupfcj/posts/2355881018510190/)
+> **Original Post:** [AWS Study Group – Facebook](https://www.facebook.com/groups/awsstudygroupfcj/posts/2355881018510190/)  
+> **Author:** Nguyễn Vũ Quân
 
 When building web applications that allow users to publish posts or update profile avatars, a common bottleneck is that original uploaded images are often several megabytes in size. If a feed or list page displays dozens of posts at once and downloads full-resolution originals, page loads become slow and consume excessive bandwidth.
 
