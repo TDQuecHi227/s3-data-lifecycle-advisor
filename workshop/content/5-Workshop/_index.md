@@ -20,6 +20,6 @@ A **read-only, human-in-the-loop** advisor that analyzes Amazon S3 metadata and 
 4. [Part 2 - Rule Engine & Lifecycle Policy Gate](5.4-part2-rule-engine/)
 5. [Part 3 - Bedrock, Step Functions & SNS](5.5-part3-bedrock-stepfunctions/)
 6. [Testing & Validation](5.6-testing-validation/)
-7. [Demo & AWS Console Evidence](5.7-demo-evidence/)
+7. [AWS Console Evidence & Demo](5.7-demo-evidence/)
 8. [Cost Estimation & Optimization](5.8-cost/)
 9. [Clean-up](5.9-cleanup/)
