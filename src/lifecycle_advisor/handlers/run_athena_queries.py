@@ -8,6 +8,7 @@ from typing import Any
 
 from lifecycle_advisor.adapters.athena import AthenaAdapter
 from lifecycle_advisor.config import AdvisorConfig, load_config
+from lifecycle_advisor.observability import emit_metric, track_failures
 from lifecycle_advisor.sql_queries import (
     build_access_summary_sql,
     build_noncurrent_versions_sql,
@@ -162,9 +163,14 @@ def execute_analytics_queries(
     return output
 
 
+@track_failures
 def handler(event: dict[str, Any], context: Any = None) -> dict[str, Any]:
     """AWS Lambda entrypoint for RunAthenaQueries."""
-    result = execute_analytics_queries(event)
+    try:
+        result = execute_analytics_queries(event)
+    except Exception as exc:
+        emit_metric("AthenaQueryFailures", scan_id=event.get("scan_id"), error=type(exc).__name__)
+        raise
     logger.info(
         json.dumps(
             {

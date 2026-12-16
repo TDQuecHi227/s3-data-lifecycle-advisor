@@ -8,6 +8,7 @@ from typing import Any
 
 from lifecycle_advisor.adapters.s3 import S3Adapter
 from lifecycle_advisor.config import AdvisorConfig, load_config
+from lifecycle_advisor.observability import emit_metric, track_failures
 
 logger = logging.getLogger(__name__)
 logger.setLevel(logging.INFO)
@@ -53,6 +54,7 @@ def read_bucket_lifecycle(
     return output
 
 
+@track_failures
 def handler(event: dict[str, Any], context: Any = None) -> dict[str, Any]:
     """AWS Lambda entrypoint for ReadLifecycleConfig."""
     result = read_bucket_lifecycle(event)

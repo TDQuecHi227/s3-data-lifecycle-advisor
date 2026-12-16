@@ -8,6 +8,7 @@ import re
 from typing import Any
 
 from lifecycle_advisor.config import DEFAULT_BEDROCK_MODEL_ID
+from lifecycle_advisor.observability import emit_metric, track_failures
 from lifecycle_advisor.policies.redaction import redact_text
 from lifecycle_advisor.schema_validation import SchemaValidationError, validate_against_schema
 
@@ -100,6 +101,7 @@ def validate_advisor_event(event: dict[str, Any]) -> dict[str, Any]:
         validated_output = parse_and_validate_advisor_json(str(raw_text or ""))
     except SchemaValidationError as exc:
         err_msg = redact_text(str(exc), max_length=512)
+        emit_metric("AdvisorSchemaFailures", scan_id=output.get("scan_id"))
         output["validation_status"] = "NEEDS_REVIEW"
         output["decision"] = "NEEDS_REVIEW"
         output["advisor"] = {
@@ -160,6 +162,7 @@ def validate_advisor_event(event: dict[str, Any]) -> dict[str, Any]:
     return output
 
 
+@track_failures
 def handler(event: dict[str, Any], context: Any = None) -> dict[str, Any]:
     """AWS Lambda entrypoint for ValidateAdvisorOutput state."""
     return validate_advisor_event(event)
