@@ -43,6 +43,10 @@ CloudWatch Logs of the Bedrock Advisor Lambda:
 
 ![Bedrock logs](/images/5-Workshop/5.7-Demo-Evidence/part3-cloudwatch-bedrock-logs.jpg)
 
+CloudWatch dashboard `S3DataLifecycleAdvisor` after the demo run (5 scans started and succeeded, 1 stale inventory, 11 recommendations generated):
+
+![CloudWatch dashboard](/images/5-Workshop/5.7-Demo-Evidence/cloudwatch-dashboard.png)
+
 #### Proof that nothing is deleted
 
 After the run the script checks that the source bucket still holds exactly the same objects and still has no lifecycle configuration. The advisor writes only under `ReportBucket/reports/`.

@@ -43,6 +43,10 @@ CloudWatch Logs của Lambda Bedrock Advisor:
 
 ![Log Bedrock](/images/5-Workshop/5.7-Demo-Evidence/part3-cloudwatch-bedrock-logs.jpg)
 
+Dashboard CloudWatch `S3DataLifecycleAdvisor` sau lần chạy demo (5 scan bắt đầu và thành công, 1 inventory cũ, 11 đề xuất được tạo):
+
+![Dashboard CloudWatch](/images/5-Workshop/5.7-Demo-Evidence/cloudwatch-dashboard.png)
+
 #### Chứng minh không có gì bị xóa
 
 Sau khi chạy, script kiểm tra source bucket vẫn còn đúng các object cũ và vẫn chưa có lifecycle configuration. Advisor chỉ ghi vào `ReportBucket/reports/`.
