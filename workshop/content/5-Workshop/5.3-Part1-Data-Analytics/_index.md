@@ -79,12 +79,69 @@ Resources provisioned:
 
 1. Open **Amazon Athena Console** in `us-east-1`.
 2. Switch to Workgroup **`s3-lifecycle-advisor-workgroup`** and Database **`s3_lifecycle_advisor`**.
-3. Run the SQL files in `sql/` (explicit columns only — never `SELECT *`):
-   - `sql/create_inventory_table.sql` (DDL reference)
-   - `sql/storage_by_class.sql` (object count & GiB by `storage_class`)
-   - `sql/old_objects.sql` (`is_latest=true`, `is_delete_marker=false`, `storage_class='STANDARD'`, `size >= 131072`, `last_modified_date < current_timestamp - interval '30' day`)
-   - `sql/noncurrent_versions.sql` (keys with > 5 noncurrent versions)
-   - `sql/access_summary.sql` (combines SCA `retrieval_requests` / `retrieved_bytes` with Inventory Object Lock / Legal Hold / small-object counts per prefix; leaves `total_retrieval_requests` as `NULL` when SCA evidence is absent)
+3. Run the SQL files in `sql/` one by one (explicit columns only, never `SELECT *`). `sql/create_inventory_table.sql` is the DDL reference.
+
+### 4.1. Object count and size by Storage Class (`sql/storage_by_class.sql`)
+
+```sql
+SELECT
+    storage_class,
+    COUNT(1) AS object_count,
+    COALESCE(SUM(size), 0) AS total_bytes,
+    ROUND(COALESCE(SUM(size), 0) / 1073741824.0, 6) AS total_gib
+FROM s3_lifecycle_advisor.object_inventory_parquet
+WHERE is_latest = true
+  AND is_delete_marker = false
+GROUP BY storage_class
+ORDER BY total_bytes DESC;
+```
+
+### 4.2. Older candidates that meet the 128 KiB threshold (`sql/old_objects.sql`)
+
+```sql
+SELECT
+    CASE WHEN strpos(key, '/') > 0 THEN substr(key, 1, strpos(key, '/')) ELSE '' END AS prefix,
+    key,
+    size,
+    ROUND(size / 1048576.0, 4) AS size_mib,
+    last_modified_date,
+    date_diff('day', last_modified_date, current_timestamp) AS age_days,
+    storage_class,
+    COALESCE(object_lock_mode, '') AS object_lock_mode,
+    COALESCE(object_lock_legal_hold_status, 'OFF') AS object_lock_legal_hold_status
+FROM s3_lifecycle_advisor.object_inventory_parquet
+WHERE is_latest = true
+  AND is_delete_marker = false
+  AND storage_class = 'STANDARD'
+  AND size >= 131072
+  AND last_modified_date < current_timestamp - interval '30' day
+ORDER BY size DESC, last_modified_date ASC;
+```
+
+### 4.3. Keys accumulating many noncurrent versions (`sql/noncurrent_versions.sql`)
+
+```sql
+SELECT
+    CASE WHEN strpos(key, '/') > 0 THEN substr(key, 1, strpos(key, '/')) ELSE '' END AS prefix,
+    key,
+    COUNT(1) AS noncurrent_version_count,
+    COALESCE(SUM(size), 0) AS noncurrent_total_bytes,
+    ROUND(COALESCE(SUM(size), 0) / 1073741824.0, 6) AS noncurrent_total_gib,
+    MIN(last_modified_date) AS oldest_noncurrent_date,
+    MAX(last_modified_date) AS newest_noncurrent_date
+FROM s3_lifecycle_advisor.object_inventory_parquet
+WHERE is_latest = false
+  AND is_delete_marker = false
+GROUP BY
+    CASE WHEN strpos(key, '/') > 0 THEN substr(key, 1, strpos(key, '/')) ELSE '' END,
+    key
+HAVING COUNT(1) > 5
+ORDER BY noncurrent_version_count DESC, noncurrent_total_bytes DESC;
+```
+
+### 4.4. Access evidence (SCA) and Object Lock summary (`sql/access_summary.sql`)
+
+Run `sql/access_summary.sql` as is. It combines `retrieval_requests` and `retrieved_bytes` from the `storage_class_analysis_csv` table with the count of small objects (`< 128 KiB`), Object Lock and Legal Hold per prefix. A prefix without SCA data keeps `total_retrieval_requests = NULL` and `has_access_evidence = false`, so the Rule Engine returns `NEEDS_EVIDENCE`.
 
 ![Athena Query Results](/images/5-Workshop/5.3-Part1-Data-Analytics/part1-athena-query-results.png)
 *Figure 3: Successful Athena query output in `s3-lifecycle-advisor-workgroup`.*
