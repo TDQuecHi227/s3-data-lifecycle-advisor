@@ -81,11 +81,11 @@ Hệ thống triển khai trên Region `us-east-1` và chia thành 4 boundary t�
 
 | Thành viên | Vai trò | Phạm vi công việc chính |
 | :--- | :--- | :--- |
-| **Nguyễn Đình Huy** (`23110223`) | Team Lead / Cloud Architect, IaC & Proposal | Dựng `StorageStack`, `IamStack`, S3 Inventory/SCA trên `us-east-1`; vẽ sơ đồ draw.io `.xml`; viết trọn gói Proposal; nộp FCAJ Submission. |
-| **Trần Đào Quốc Huy** (`23110230`) | Data & Analytics Engineer | Tạo bộ `fixtures/` (CSV/Parquet/JSON), dựng Glue Data Catalog & Athena Workgroup, SQL queries, 4 Lambda đầu vào; viết Workshop Phần 1 & Blog #1. |
-| **Nguyễn Vũ Quân** (`23110294`) | Backend / Rule Engine | Xây dựng Deterministic Rule Engine, Lifecycle Merge/Diff, 2 Lambda (`normalize_evidence`, `evaluate_rules`), Unit Tests (`pytest`); viết Workshop Phần 2 & Blog #2. |
-| **Dương Minh Tâm** (`23110311`) | AI & Workflow Engineer | Chốt 4 JSON Schemas, tích hợp Bedrock (`Ergo-1.0`) + Schema Validator, dựng Step Functions, `generate_report` & SNS; viết Workshop Phần 3 & Blog #3. |
-| **Lê Vĩnh Thụy** (`23110337`) | FinOps, QA & Integrator | CloudWatch Dashboard, `buildspec.yml`, Integration/Security/Failure Tests, Clean-up; ghép Workshop song ngữ, biên tập `.md` summary & quay Video Demo. |
+| **Trần Đào Quốc Huy** (`23110230`) | Team Lead / Cloud Architect, IaC & Proposal | Dựng `StorageStack`, `IamStack`, S3 Inventory/SCA trên `us-east-1`; vẽ sơ đồ draw.io `.xml`; viết trọn gói Proposal; nộp FCAJ Submission. |
+| **Nguyễn Vũ Quân** (`23110294`) | Data & Analytics Engineer | Tạo bộ `fixtures/` (CSV/Parquet/JSON), dựng Glue Data Catalog & Athena Workgroup, SQL queries, 4 Lambda đầu vào; viết Workshop Phần 1 & Blog #1. |
+| **Lê Vĩnh Thụy** (`23110337`) | Backend / Rule Engine | Xây dựng Deterministic Rule Engine, Lifecycle Merge/Diff, 2 Lambda (`normalize_evidence`, `evaluate_rules`), Unit Tests (`pytest`); viết Workshop Phần 2 & Blog #2. |
+| **Nguyễn Đình Huy** (`23110223`) | AI & Workflow Engineer | Chốt 4 JSON Schemas, tích hợp Bedrock (`Ergo-1.0`) + Schema Validator, dựng Step Functions, `generate_report` & SNS; viết Workshop Phần 3 & Blog #3. |
+| **Dương Minh Tâm** (`23110311`) | FinOps, QA & Integrator | CloudWatch Dashboard, `buildspec.yml`, Integration/Security/Failure Tests, Clean-up; ghép Workshop song ngữ, biên tập `.md` summary & quay Video Demo. |
 
 - **Timeline thực hiện (3 tuần):**
   - *Tuần 1 (`30/11 – 06/12/2026`):* Khởi tạo repo, deploy Storage/IAM trên `us-east-1`, chốt 4 JSON Schemas, tạo Fixtures & Glue/Athena.

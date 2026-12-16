@@ -81,11 +81,11 @@ Deployed in `us-east-1`, the system is isolated into 4 security boundaries:
 
 | Member | Role | Core Responsibilities |
 | :--- | :--- | :--- |
-| **Nguyễn Đình Huy** (`23110223`) | Team Lead / Cloud Architect, IaC & Proposal | `StorageStack`, `IamStack`, S3 Inventory/SCA config in `us-east-1`; draw.io `.xml` diagram; full bilingual Proposal; final FCAJ Submission. |
-| **Trần Đào Quốc Huy** (`23110230`) | Data & Analytics Engineer | `fixtures/` (CSV/Parquet/JSON), Glue Data Catalog, Athena Workgroup, SQL queries, 4 input Lambdas; Workshop Part 1 & Blog #1. |
-| **Nguyễn Vũ Quân** (`23110294`) | Backend / Rule Engine | Deterministic Rule Engine, Lifecycle Merge/Diff, `normalize_evidence` & `evaluate_rules` Lambdas, `pytest` unit tests; Workshop Part 2 & Blog #2. |
-| **Dương Minh Tâm** (`23110311`) | AI & Workflow Engineer | 4 JSON Schemas, Bedrock (`Ergo-1.0`) + Schema Validator, Step Functions ASL, `generate_report` & SNS; Workshop Part 3 & Blog #3. |
-| **Lê Vĩnh Thụy** (`23110337`) | FinOps, QA & Integrator | CloudWatch Dashboard, `buildspec.yml`, Integration/Security/Failure tests, Clean-up; bilingual Workshop integration, `.md` summary & Demo video. |
+| **Trần Đào Quốc Huy** (`23110230`) | Team Lead / Cloud Architect, IaC & Proposal | `StorageStack`, `IamStack`, S3 Inventory/SCA config in `us-east-1`; draw.io `.xml` diagram; full bilingual Proposal; final FCAJ Submission. |
+| **Nguyễn Vũ Quân** (`23110294`) | Data & Analytics Engineer | `fixtures/` (CSV/Parquet/JSON), Glue Data Catalog, Athena Workgroup, SQL queries, 4 input Lambdas; Workshop Part 1 & Blog #1. |
+| **Lê Vĩnh Thụy** (`23110337`) | Backend / Rule Engine | Deterministic Rule Engine, Lifecycle Merge/Diff, `normalize_evidence` & `evaluate_rules` Lambdas, `pytest` unit tests; Workshop Part 2 & Blog #2. |
+| **Nguyễn Đình Huy** (`23110223`) | AI & Workflow Engineer | 4 JSON Schemas, Bedrock (`Ergo-1.0`) + Schema Validator, Step Functions ASL, `generate_report` & SNS; Workshop Part 3 & Blog #3. |
+| **Dương Minh Tâm** (`23110311`) | FinOps, QA & Integrator | CloudWatch Dashboard, `buildspec.yml`, Integration/Security/Failure tests, Clean-up; bilingual Workshop integration, `.md` summary & Demo video. |
 
 - **Timeline (3 Weeks):**
   - *Week 1 (`Nov 30 – Dec 06, 2026`):* Repo setup, Storage/IAM deployment in `us-east-1`, JSON Schema contract lock, Fixtures & Glue/Athena.

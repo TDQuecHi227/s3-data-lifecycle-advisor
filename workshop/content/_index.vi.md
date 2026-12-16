@@ -17,11 +17,11 @@ Trợ lý chỉ đọc, có con người phê duyệt: phân tích inventory, b�
 
 | Thành viên | Vai trò |
 |---|---|
-| Trần Đào Quốc Huy | Data & Analytics Engineer |
-| Nguyễn Vũ Quân | Backend / Rule Engine |
-| Lê Vĩnh Thụy | FinOps, QA & Workshop Integrator |
-| Nguyễn Đình Huy | Team Lead / Cloud Architect, IaC & Proposal |
-| Dương Minh Tâm | AI & Workflow Engineer |
+| Trần Đào Quốc Huy | Team Lead / Cloud Architect, IaC & Proposal |
+| Nguyễn Vũ Quân | Data & Analytics Engineer |
+| Lê Vĩnh Thụy | Backend / Rule Engine |
+| Nguyễn Đình Huy | AI & Workflow Engineer |
+| Dương Minh Tâm | FinOps, QA & Workshop Integrator |
 
 ### Bắt đầu từ đâu
 
