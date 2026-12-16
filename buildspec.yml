@@ -1,0 +1,33 @@
+version: 0.2
+
+# CodeBuild CI for S3 Data Lifecycle Advisor.
+# Gates: compile, unit/integration/security/failure tests, JSON syntax, cdk synth.
+phases:
+  install:
+    runtime-versions:
+      python: 3.12
+      nodejs: 20
+    commands:
+      - pip install -r requirements-dev.txt -r infrastructure/requirements.txt pyarrow
+      - npm install -g aws-cdk
+  pre_build:
+    commands:
+      - python -m compileall -q src infrastructure scripts
+      - |
+        python - <<'PY'
+        import glob, json, sys
+        files = glob.glob("schemas/*.json") + glob.glob("lifecycle/*.json") + glob.glob("workflows/*.json")
+        for f in files:
+            json.load(open(f, encoding="utf-8"))
+            print("JSON OK", f)
+        print(len(files), "JSON files validated")
+        PY
+  build:
+    commands:
+      - python -m pytest -q --junitxml=test-results.xml
+      - cdk synth --quiet
+reports:
+  pytest_reports:
+    files:
+      - test-results.xml
+    file-format: JUNITXML

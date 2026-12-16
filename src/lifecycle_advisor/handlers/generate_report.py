@@ -9,6 +9,7 @@ from typing import Any
 import boto3
 
 from lifecycle_advisor.config import AdvisorConfig, load_config
+from lifecycle_advisor.observability import emit_metric, track_failures
 from lifecycle_advisor.reporting.report_renderer import (
     build_recommendation_report,
     render_markdown_report,
@@ -98,6 +99,9 @@ def persist_scan_report(
     }
 
 
+@track_failures
 def handler(event: dict[str, Any], context: Any = None) -> dict[str, Any]:
     """AWS Lambda entrypoint for GenerateReport and ReportStale states."""
-    return persist_scan_report(event)
+    result = persist_scan_report(event)
+    emit_metric("ScansSucceeded", scan_id=result["scan_id"], decision=result["decision"])
+    return result

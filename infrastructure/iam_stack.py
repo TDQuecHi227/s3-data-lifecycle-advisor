@@ -39,6 +39,14 @@ class IamStack(cdk.Stack):
                 resources=[storage.source_bucket.bucket_arn],
             )
         )
+        # Demo/QA: let ReadLifecycleConfig read the lifecycle fixture JSON (read-only, one prefix).
+        lifecycle_reader_role.add_to_policy(
+            iam.PolicyStatement(
+                sid="ReadLifecycleFixturesOnly",
+                actions=["s3:GetObject"],
+                resources=[storage.inventory_bucket.arn_for_objects("fixtures/lifecycle/*")],
+            )
+        )
 
         inventory_analytics_reader_role = iam.Role(
             self,

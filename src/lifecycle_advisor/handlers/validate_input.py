@@ -10,6 +10,7 @@ from datetime import datetime, timezone
 from typing import Any
 
 from lifecycle_advisor.config import AdvisorConfig, load_config
+from lifecycle_advisor.observability import emit_metric, track_failures
 
 logger = logging.getLogger(__name__)
 logger.setLevel(logging.INFO)
@@ -145,8 +146,10 @@ def validate_scan_input(
     return normalized
 
 
+@track_failures
 def handler(event: dict[str, Any], context: Any = None) -> dict[str, Any]:
     """AWS Lambda entrypoint for ValidateInput."""
+    emit_metric("ScansStarted")
     result = validate_scan_input(event)
     logger.info(
         json.dumps(

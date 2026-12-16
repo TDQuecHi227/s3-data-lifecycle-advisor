@@ -9,6 +9,7 @@ from typing import Any
 
 from lifecycle_advisor.adapters.s3 import S3Adapter
 from lifecycle_advisor.config import AdvisorConfig, load_config
+from lifecycle_advisor.observability import emit_metric, track_failures
 
 logger = logging.getLogger(__name__)
 logger.setLevel(logging.INFO)
@@ -77,9 +78,12 @@ def evaluate_freshness(
     return output
 
 
+@track_failures
 def handler(event: dict[str, Any], context: Any = None) -> dict[str, Any]:
     """AWS Lambda entrypoint for CheckFreshness."""
     result = evaluate_freshness(event)
+    if result["freshness_status"] == "STALE":
+        emit_metric("InventoryStaleCount", scan_id=result.get("scan_id"))
     logger.info(
         json.dumps(
             {

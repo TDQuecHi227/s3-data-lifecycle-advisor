@@ -5,8 +5,10 @@ from __future__ import annotations
 import json
 import logging
 from datetime import datetime, timezone
+from pathlib import Path
 from typing import Any
 
+from lifecycle_advisor.observability import track_failures
 from lifecycle_advisor.policies.redaction import redact_evidence_bundle
 from lifecycle_advisor.schema_validation import validate_against_schema
 
@@ -336,6 +338,7 @@ def normalize_event(event: dict[str, Any]) -> dict[str, Any]:
     return sanitized
 
 
+@track_failures
 def handler(event: dict[str, Any], context: Any = None) -> dict[str, Any]:
     """AWS Lambda entrypoint for NormalizeEvidence state."""
     bundle = normalize_event(event)
