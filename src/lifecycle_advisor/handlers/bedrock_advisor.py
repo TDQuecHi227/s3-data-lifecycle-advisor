@@ -11,8 +11,10 @@ from lifecycle_advisor.adapters.bedrock import (
     BedrockAdapter,
     BedrockAdvisorError,
     BedrockAdvisorResponse,
+    BedrockThrottlingError,
 )
 from lifecycle_advisor.config import AdvisorConfig, load_config
+from lifecycle_advisor.observability import emit_metric, track_failures
 
 logger = logging.getLogger(__name__)
 logger.setLevel(logging.INFO)
@@ -214,6 +216,11 @@ def run_bedrock_advisor(
     return output
 
 
+@track_failures
 def handler(event: dict[str, Any], context: Any = None) -> dict[str, Any]:
     """AWS Lambda entrypoint for CallBedrockAdvisor state."""
-    return run_bedrock_advisor(event)
+    try:
+        return run_bedrock_advisor(event)
+    except BedrockThrottlingError:
+        emit_metric("BedrockThrottles", scan_id=event.get("scan_id"))
+        raise
