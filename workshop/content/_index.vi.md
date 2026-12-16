@@ -26,5 +26,6 @@ Trợ lý chỉ đọc, có con người phê duyệt: phân tích inventory, b�
 ### Bắt đầu từ đâu
 
 - **[Proposal](2-proposal/)** - bài toán, giải pháp, kiến trúc, kế hoạch, chi phí và rủi ro.
+- **[Blogs](3-blogsposted/)** - các bài blog kỹ thuật chia sẻ trên cộng đồng AWS Study Group.
 - **[Workshop](5-workshop/)** - lab từng bước, kiểm thử, bằng chứng demo, chi phí và dọn dẹp.
 - **Mã nguồn:** [github.com/TDQuecHi227/s3-data-lifecycle-advisor](https://github.com/TDQuecHi227/s3-data-lifecycle-advisor)
