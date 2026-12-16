@@ -12,11 +12,11 @@ pre: " <b> 2. </b> "
 - **Tên tiếng Việt:** Thiết kế hệ thống trợ lý tối ưu vòng đời dữ liệu trên Amazon S3
 - **Tên tiếng Anh:** S3 Data Lifecycle Advisor with Amazon Bedrock
 - **Nhóm thực hiện:** `5ChangLinhNguLam`
-  - Nguyễn Đình Huy — `23110223`
   - Trần Đào Quốc Huy — `23110230`
   - Nguyễn Vũ Quân — `23110294`
-  - Dương Minh Tâm — `23110311`
   - Lê Vĩnh Thụy — `23110337`
+  - Nguyễn Đình Huy — `23110223`
+  - Dương Minh Tâm — `23110311`
 - **Region triển khai:** `us-east-1` (US East — N. Virginia)
 
 ### 1.2. Giải pháp đề xuất

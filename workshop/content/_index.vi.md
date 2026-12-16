@@ -17,11 +17,11 @@ Trợ lý chỉ đọc, có con người phê duyệt: phân tích inventory, b�
 
 | Thành viên | Vai trò |
 |---|---|
-| Nguyen Dinh Huy | Team Lead / Cloud Architect, IaC & Proposal |
-| Tran Dao Quoc Huy | Data & Analytics Engineer |
-| Nguyen Vu Quan | Backend / Rule Engine |
-| Duong Minh Tam | AI & Workflow Engineer |
-| Le Vinh Thuy | FinOps, QA & Workshop Integrator |
+| Trần Đào Quốc Huy | Data & Analytics Engineer |
+| Nguyễn Vũ Quân | Backend / Rule Engine |
+| Lê Vĩnh Thụy | FinOps, QA & Workshop Integrator |
+| Nguyễn Đình Huy | Team Lead / Cloud Architect, IaC & Proposal |
+| Dương Minh Tâm | AI & Workflow Engineer |
 
 ### Bắt đầu từ đâu
 
