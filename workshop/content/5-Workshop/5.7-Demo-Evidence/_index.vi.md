@@ -6,6 +6,12 @@ chapter: false
 pre: " <b> 5.7. </b> "
 ---
 
+#### Video demo
+
+{{< youtube 9Z3VbvDi7l0 >}}
+
+Nếu trình phát không tải được, xem trên YouTube: <https://youtu.be/9Z3VbvDi7l0>.
+
 #### Chạy cả sáu kịch bản
 
 ```powershell

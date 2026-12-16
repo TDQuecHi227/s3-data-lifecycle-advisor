@@ -6,6 +6,12 @@ chapter: false
 pre: " <b> 5.7. </b> "
 ---
 
+#### Demo video
+
+{{< youtube 9Z3VbvDi7l0 >}}
+
+If the player does not load, watch it on YouTube: <https://youtu.be/9Z3VbvDi7l0>.
+
 #### Run all six scenarios
 
 ```powershell
