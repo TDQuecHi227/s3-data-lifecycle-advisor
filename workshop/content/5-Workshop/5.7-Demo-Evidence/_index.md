@@ -1,16 +1,10 @@
 ---
-title: "Demo & AWS Console Evidence"
+title: "AWS Console Evidence & Demo"
 date: 2026-12-16
 weight: 7
 chapter: false
 pre: " <b> 5.7. </b> "
 ---
-
-#### Demo video
-
-{{< youtube 9Z3VbvDi7l0 >}}
-
-If the player does not load, watch it on YouTube: <https://youtu.be/9Z3VbvDi7l0>.
 
 #### Run all six scenarios
 
@@ -56,3 +50,9 @@ CloudWatch dashboard `S3DataLifecycleAdvisor` after the demo run (5 scans starte
 #### Proof that nothing is deleted
 
 After the run the script checks that the source bucket still holds exactly the same objects and still has no lifecycle configuration. The advisor writes only under `ReportBucket/reports/`.
+
+#### Demo video
+
+{{< youtube 9Z3VbvDi7l0 >}}
+
+If the player does not load, watch it on YouTube: <https://youtu.be/9Z3VbvDi7l0>.
