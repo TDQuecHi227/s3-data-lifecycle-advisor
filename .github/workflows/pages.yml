@@ -1,0 +1,46 @@
+name: Deploy workshop site
+
+# Builds workshop/ (Hugo + hugo-theme-learn) and publishes it to GitHub Pages.
+# One-time setup: repo Settings > Pages > Source = "GitHub Actions".
+on:
+  push:
+    branches: [main]
+    paths: ["workshop/**", ".github/workflows/pages.yml"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      # The theme uses getJSON and hugo.IsMultilingual: only Hugo 0.124.x builds it.
+      - name: Install Hugo 0.124.1 (extended)
+        run: |
+          curl -sL -o hugo.deb https://github.com/gohugoio/hugo/releases/download/v0.124.1/hugo_extended_0.124.1_linux-amd64.deb
+          sudo dpkg -i hugo.deb
+          hugo version
+      - name: Build
+        working-directory: workshop
+        run: hugo --minify
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: workshop/public
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4
