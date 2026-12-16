@@ -26,5 +26,6 @@ A read-only, human-in-the-loop advisor that analyzes Amazon S3 inventory, access
 ### Where to start
 
 - **[Proposal](2-proposal/)** - problem, solution, architecture, plan, cost and risks.
+- **[Blogs](3-blogsposted/)** - technical posts shared with the AWS Study Group community.
 - **[Workshop](5-workshop/)** - step-by-step labs, testing, demo evidence, cost and clean-up.
 - **Source code:** [github.com/TDQuecHi227/s3-data-lifecycle-advisor](https://github.com/TDQuecHi227/s3-data-lifecycle-advisor)
