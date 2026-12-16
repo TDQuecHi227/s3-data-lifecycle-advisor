@@ -8,7 +8,8 @@ pre: " <b> 3.1. </b> "
 
 # AMAZON RDS MULTI-AZ VS. READ REPLICAS: HIGH AVAILABILITY VS. READ SCALING
 
-> **Original Post:** [AWS Study Group – Facebook](https://www.facebook.com/groups/awsstudygroupfcj/posts/2349923415772617/)
+> **Original Post:** [AWS Study Group – Facebook](https://www.facebook.com/groups/awsstudygroupfcj/posts/2349923415772617/)  
+> **Author:** Lê Vĩnh Thụy
 
 When deploying relational databases with Amazon RDS (MySQL, PostgreSQL, or MariaDB), two concepts are frequently confused because both create an additional copy of your data: **Multi-AZ Deployment** and **Read Replicas**. It is common to see teams enable Multi-AZ hoping to offload `SELECT` queries from the primary server, or rely solely on a Read Replica as a disaster recovery standby.
 

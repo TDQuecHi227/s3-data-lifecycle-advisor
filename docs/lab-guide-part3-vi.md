@@ -27,8 +27,8 @@ Các stack `StorageStack`, `IamStack` (Phần 1) và `AnalyticsStack` (Phần 1)
 | `InventoryBucketName` | `storagestack-inventorybucketa869b8cb-avjp9csg1wtb` |
 | `QueryResultsBucketName` | `storagestack-queryresultsbucketa33a3e24-erkccdblo22b` |
 | `ReportBucketName` | `storagestack-reportbucket577f0fcd-lqpkwhavoozh` |
-| `LifecycleReaderRoleArn` | `arn:aws:iam::800380166436:role/S3DataLifecycleAdvisorLifecycleReader` |
-| `BedrockAdvisorRoleArn` | `arn:aws:iam::800380166436:role/S3DataLifecycleAdvisorBedrockAdvisor` |
+| `LifecycleReaderRoleArn` | `arn:aws:iam::<ACCOUNT_ID>:role/S3DataLifecycleAdvisorLifecycleReader` |
+| `BedrockAdvisorRoleArn` | `arn:aws:iam::<ACCOUNT_ID>:role/S3DataLifecycleAdvisorBedrockAdvisor` |
 
 > **Lưu ý quan trọng về Bucket Policy trên `ReportBucket`:**  
 > Trong `IamStack`, `ReportBucketPolicy` chứa mệnh đề `DenyReportWritesFromOtherPrincipals` chỉ cho phép duy nhất `BedrockAdvisorRole` (`S3DataLifecycleAdvisorBedrockAdvisor`) thực hiện `s3:PutObject` vào `reports/*`. Vì vậy trong `WorkflowStack`, cả hai hàm Lambda `s3-lifecycle-advisor-bedrock-advisor` và `s3-lifecycle-advisor-generate-report` đều được gắn chung `BedrockAdvisorRole` (`mutable=False`).
